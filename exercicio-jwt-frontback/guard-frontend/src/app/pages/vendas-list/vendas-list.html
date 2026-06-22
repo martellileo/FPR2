@@ -1,0 +1,6 @@
+<h1>Lista de Vendas</h1>
+<button [routerLink]="['/login']">Login</button>
+
+<app-vendas-table 
+    [vendas]="vendas()" 
+    (executar)="exibir($event)" />
