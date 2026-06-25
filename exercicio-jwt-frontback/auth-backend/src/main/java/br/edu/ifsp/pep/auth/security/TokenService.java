@@ -26,6 +26,7 @@ public class TokenService {
             String token = JWT.create()
                     .withIssuer("auth-api") // Emissor / Quem criou
                     .withSubject(user.getLogin())
+                    .withClaim("role", user.getRole() != null ? user.getRole().name() : null)
                     .withExpiresAt(generateExpirationDate())
                     .sign(algorithm);
             return token;

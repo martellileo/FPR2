@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { UserRole } from '../../model/user.model';
 import { UserService } from '../../services/user.service';
 
 @Component({
@@ -14,10 +15,10 @@ export class Login {
   private userService = inject(UserService);
   private router = inject(Router);
   
-  protected error = signal(null);
+  protected error = signal<string | null>(null);
 
   protected form = this.formBuilder.group({
-    login: ['leo@mail.com', [Validators.required, Validators.email]],
+    login: ['leo@g.com', [Validators.required, Validators.email]],
     password: ['123', Validators.required],
   });
 
@@ -28,10 +29,11 @@ export class Login {
     };
 
     try {
-      await this.userService.login(user);
-      this.router.navigate(['/vendas'])
+      const session = await this.userService.login(user);
+      const destination = session.role === UserRole.ADMIN ? '/administrativa' : '/protegida';
+      await this.router.navigate([destination]);
     } catch (e: any) {
-      this.error.set(e.error)
+      this.error.set(e?.error?.message ?? 'Falha ao realizar login');
     }
   }
 }

@@ -1,0 +1,39 @@
+.public-shell {
+  min-height: 100vh;
+  padding: 48px 24px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 55%, #bfdbfe 100%);
+  color: #0f172a;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: #2563eb;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+p {
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+a {
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+}

@@ -1,18 +1,27 @@
-<p>Login</p>
-<form [formGroup]="form" (ngSubmit)="login()">
-  <div>
-    <label for="login">Login</label>
-    <input id="login" type="text" formControlName="login" />
+<section class="login-shell">
+  <div class="login-card">
+    <p class="eyebrow">Autenticação JWT</p>
+    <h1>Entrar na aplicação</h1>
+    <p class="subtitle">Use as credenciais cadastradas na API Spring Boot.</p>
+
+    <form [formGroup]="form" (ngSubmit)="login()" class="login-form">
+      <label for="login">
+        <span>Login</span>
+        <input id="login" type="text" formControlName="login" placeholder="usuario@exemplo.com" />
+      </label>
+
+      <label for="senha">
+        <span>Senha</span>
+        <input id="senha" type="password" formControlName="password" placeholder="••••••••" />
+      </label>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <div class="actions">
+        <button type="submit">Entrar</button>
+      </div>
+    </form>
   </div>
-  <div>
-    <label for="senha">Senha</label>
-    <input id="senha" type="password" formControlName="password" />
-  </div>
-  @if (error()) {
-    <div>
-      <span>{{ error() }}</span>
-    </div>
-  }
-  <button type="submit">Login</button>
-  <button type="button" routerLink="/vendas">Vendas</button>
-</form>
+</section>

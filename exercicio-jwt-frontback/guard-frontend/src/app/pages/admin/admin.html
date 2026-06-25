@@ -1,0 +1,23 @@
+<section class="admin-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Página administrativa</p>
+      <h1>Painel ADMIN</h1>
+      @if (session()) {
+        <p class="subtitle">Usuário {{ session()?.login }} com perfil {{ session()?.role }}</p>
+      }
+    </div>
+  </header>
+
+  <article class="admin-card">
+    <p>
+      A ação abaixo exige o perfil ADMIN e envia o token automaticamente no cabeçalho.
+    </p>
+
+    <button type="button" (click)="adicionarVenda()">Adicionar venda</button>
+
+    @if (feedback()) {
+      <p class="feedback">{{ feedback() }}</p>
+    }
+  </article>
+</section>

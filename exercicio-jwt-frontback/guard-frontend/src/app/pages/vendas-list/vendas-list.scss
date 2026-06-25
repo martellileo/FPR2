@@ -1,0 +1,37 @@
+.protected-shell {
+	min-height: calc(100vh - 72px);
+	padding: 32px 24px 48px;
+	background: linear-gradient(135deg, #0f172a 0%, #111827 50%, #1e293b 100%);
+	color: #f8fafc;
+}
+
+.page-header {
+	margin-bottom: 24px;
+}
+
+.eyebrow {
+	margin: 0 0 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.16em;
+	font-size: 0.78rem;
+	color: #38bdf8;
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.subtitle {
+	margin: 8px 0 0;
+	color: #cbd5e1;
+}
+
+:where(app-vendas-table) {
+	display: block;
+	margin-top: 24px;
+	padding: 24px;
+	border-radius: 24px;
+	background: rgba(15, 23, 42, 0.72);
+	border: 1px solid rgba(148, 163, 184, 0.18);
+}

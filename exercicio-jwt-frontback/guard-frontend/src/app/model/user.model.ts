@@ -3,13 +3,19 @@ export enum UserRole {
   USER = 'USER'
 }
 
-export interface User {
+export interface AuthenticationCredentials {
   login: string;
   password: string;
-  role: UserRole; 
 }
 
 export interface LoginResponse {
   token: string;
-  user: User;
+  login: string;
+  role: UserRole;
+}
+
+export interface AuthSession {
+  token: string;
+  login: string;
+  role: UserRole;
 }

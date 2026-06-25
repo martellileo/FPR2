@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <strong>JWT Guard</strong>
+      @if (session()) {
+        <small>{{ session()?.login }} · {{ session()?.role }}</small>
+      } @else {
+        <small>Navegação da aplicação</small>
+      }
+    </div>
+  </div>
+
+  <nav class="nav-bar" aria-label="Navegação principal">
+    <a routerLink="/publico" routerLinkActive="active">Pública</a>
+    <a routerLink="/protegida" routerLinkActive="active">Protegida</a>
+    <a routerLink="/administrativa" routerLinkActive="active" [class.hidden]="!isAdmin()">Administrativa</a>
+    @if (session()) {
+      <a routerLink="/login" class="logout" (click)="sair()">Sair</a>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    }
+  </nav>
+</header>

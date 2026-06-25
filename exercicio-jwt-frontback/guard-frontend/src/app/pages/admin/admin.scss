@@ -1,0 +1,71 @@
+.admin-shell {
+  min-height: 100vh;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, #111827 0%, #1e293b 60%, #0f172a 100%);
+  color: #f8fafc;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: #fbbf24;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #cbd5e1;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  flex-wrap: wrap;
+}
+
+a,
+button {
+  border-radius: 999px;
+  padding: 12px 18px;
+  text-decoration: none;
+}
+
+a {
+  background: rgba(248, 250, 252, 0.08);
+  color: #f8fafc;
+}
+
+button {
+  border: 0;
+  background: #fbbf24;
+  color: #111827;
+  font-weight: 700;
+}
+
+.admin-card {
+  max-width: 640px;
+  padding: 28px;
+  border-radius: 24px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.feedback {
+  margin: 16px 0 0;
+  color: #86efac;
+}

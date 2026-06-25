@@ -15,4 +15,8 @@ export class VendasService {
     return this.http.get<Venda[]>(this.url);
   }
 
+  public adicionar() {
+    return this.http.post(this.url, {}, { responseType: 'text' as const });
+  }
+
 }

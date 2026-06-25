@@ -1,6 +1,15 @@
-<h1>Lista de Vendas</h1>
-<button [routerLink]="['/login']">Login</button>
+<section class="protected-shell">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Página protegida</p>
+            <h1>Lista de Vendas</h1>
+            @if (session()) {
+                <p class="subtitle">Usuário {{ session()?.login }} com perfil {{ session()?.role }}</p>
+            }
+        </div>
+    </header>
 
-<app-vendas-table 
-    [vendas]="vendas()" 
-    (executar)="exibir($event)" />
+    <app-vendas-table
+        [vendas]="vendas()"
+        (executar)="exibir($event)" />
+</section>
