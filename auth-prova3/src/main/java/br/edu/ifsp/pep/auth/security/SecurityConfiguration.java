@@ -32,8 +32,9 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(
                         authorize -> authorize
                                 .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
-                                .requestMatchers(HttpMethod.POST, "/auth/register").permitAll() // Somente para testar
-                                .requestMatchers(HttpMethod.POST, "/vendas").hasRole("ADMIN")
+                                .requestMatchers(HttpMethod.POST, "/auth/register").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/chamados").permitAll()
+                                .requestMatchers(HttpMethod.DELETE, "/api/chamados/{id}").hasRole("ADMIN")
                                 .anyRequest().permitAll())
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

@@ -36,6 +36,10 @@ public class SecurityFilter extends OncePerRequestFilter {
 
             SecurityContextHolder.getContext().setAuthentication(authentication);
 
+            //* Retornar string vazia = nao ta autenticado
+            //* Se retornar string = usuario autenticado
+            // SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
         }
         filterChain.doFilter(request, response);
     }
